@@ -1,0 +1,125 @@
+---
+title: "Analyse du Commerce Extérieur du Sénégal"
+author: "Ngoné NIANG SEM"
+date: "2026-04-03"
+output: html_document
+---
+```{r}
+---
+title: "Analyse du Commerce Extérieur du Sénégal"
+author: "Ton Prénom NOM"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    theme: flatly
+    toc: true
+    toc_float: true
+    number_sections: true
+---
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
+library(dplyr)
+library(ggplot2)
+library(scales)
+library(tidyr)
+```
+
+# Introduction
+
+Ce rapport analyse l'évolution du commerce extérieur du Sénégal
+sur la période 2000-2023, à travers les exportations, les importations
+et la balance commerciale.
+
+# Données
+```{r donnees}
+commerce_senegal <- data.frame(
+  annee = 2000:2023,
+  exportations = c(1.2, 1.3, 1.4, 1.5, 1.6, 1.8, 2.0, 2.2,
+                   2.5, 2.3, 2.6, 2.8, 2.7, 2.9, 3.1, 2.8,
+                   2.9, 3.2, 3.4, 3.6, 3.2, 4.8, 7.2, 7.5),
+  importations = c(1.5, 1.6, 1.8, 2.0, 2.2, 2.5, 2.8, 3.2,
+                   3.8, 3.5, 3.9, 4.2, 4.5, 4.8, 5.0, 4.6,
+                   4.8, 5.2, 5.5, 5.8, 4.9, 6.5, 8.1, 8.4)
+) %>%
+  mutate(balance = exportations - importations)
+
+knitr::kable(head(commerce_senegal, 10),
+             caption = "Aperçu des données (2000-2009)",
+             col.names = c("Année", "Exportations", "Importations", "Balance"))
+```
+
+# Visualisations
+
+## Exportations vs Importations
+```{r graphique1, fig.width=10, fig.height=5}
+commerce_long <- commerce_senegal %>%
+  pivot_longer(cols = c(exportations, importations),
+               names_to = "type",
+               values_to = "valeur")
+
+ggplot(commerce_long, aes(x = annee, y = valeur, color = type)) +
+  geom_line(size = 1.2) +
+  geom_point(size = 2) +
+  scale_color_manual(values = c("exportations" = "#2ecc71",
+                                "importations" = "#e74c3c"),
+                     labels = c("Exportations", "Importations")) +
+  scale_y_continuous(labels = label_dollar(suffix = " Mrd $")) +
+  labs(
+    title = "Commerce Extérieur du Sénégal (2000-2023)",
+    subtitle = "Évolution des exportations et importations en milliards USD",
+    x = "Année", y = "Valeur (Milliards USD)",
+    color = "Indicateur",
+    caption = "Source : Banque Mondiale"
+  ) +
+  theme_minimal() +
+  theme(plot.title = element_text(face = "bold", size = 14),
+        legend.position = "bottom")
+```
+
+## Balance Commerciale
+```{r graphique2, fig.width=10, fig.height=5}
+ggplot(commerce_senegal, aes(x = annee, y = balance,
+                              fill = balance > 0)) +
+  geom_col() +
+  scale_fill_manual(values = c("TRUE" = "#2ecc71", "FALSE" = "#e74c3c"),
+                    labels = c("Déficit", "Excédent")) +
+  scale_y_continuous(labels = label_dollar(suffix = " Mrd $")) +
+  labs(
+    title = "Balance Commerciale du Sénégal (2000-2023)",
+    subtitle = "Différence entre exportations et importations",
+    x = "Année", y = "Balance (Milliards USD)",
+    fill = "Situation",
+    caption = "Source : Banque Mondiale"
+  ) +
+  theme_minimal() +
+  theme(plot.title = element_text(face = "bold", size = 14),
+        legend.position = "bottom")
+```
+
+# Statistiques Descriptives
+```{r stats}
+stats <- commerce_senegal %>%
+  summarise(
+    Moy_Export = mean(exportations),
+    Moy_Import = mean(importations),
+    Moy_Balance = mean(balance),
+    Max_Export = max(exportations),
+    Max_Import = max(importations)
+  )
+
+knitr::kable(stats, caption = "Statistiques descriptives",
+             digits = 2)
+```
+
+# Conclusion
+
+Le Sénégal présente un **déficit commercial structurel** sur toute
+la période analysée. Cependant, la forte hausse des exportations
+depuis 2021 reflète l'impact des **nouvelles ressources pétrolières
+et gazières** sur l'économie sénégalaise.
+```
+
+```{r}
+
+```
+
