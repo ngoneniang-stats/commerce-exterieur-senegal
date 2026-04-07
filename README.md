@@ -19,5 +19,5 @@ Analyse des flux du commerce extérieur du Sénégal sur la période 2000-2023,
 Banque Mondiale
 
 ## Auteur
-**Ton Prénom NOM** — Étudiant Master 2 Statistique, Économétrie et Modélisation  
-Université de Thiès, Sénégal
+**Ngoné NIANG** — Étudiante Master 2 Statistique, Économétrie et Modélisation  
+Université Iba Der THIAM de Thiès, Sénégal
